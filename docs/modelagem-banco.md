@@ -1,42 +1,49 @@
 
-# Modelagem do Banco de Dados
+## Configuração do MongoDB Compass
 
-## 1. Tecnologia
+O MongoDB Compass permite visualizar e gerenciar
+os documentos armazenados no MongoDB Atlas.
 
-O JusAlcance utiliza MongoDB Atlas como banco de dados
-e Mongoose para integração com o NestJS.
+### Procedimento de conexão
 
-Nome planejado do banco: jusalcance.
+1. Instalar o MongoDB Compass.
+2. Obter a string de conexão autorizada no Atlas.
+3. Abrir uma nova conexão no Compass.
+4. Informar a URI de conexão.
+5. Conectar ao cluster JusAlcance-Cluster.
+6. Acessar o banco jusalcance.
 
-## 2. Coleções propostas
+### Coleções disponíveis
 
-| Coleção | Responsabilidade |
-| --- | --- |
-| usuarios | Cadastro e perfis de acesso |
-| advogados | Informações profissionais |
-| processos | Acompanhamento processual |
-| movimentacoes | Histórico dos processos |
-| explicacoes | Simplificação de informações jurídicas |
+- usuarios
+- advogados
+- processos
+- movimentacoes
+- explicacoes
 
-## 3. Relacionamentos propostos
+### Configuração do backend
 
-- Um usuário advogado pode possuir um perfil profissional.
-- Um advogado pode acompanhar vários processos.
-- Um cliente pode possuir vários processos vinculados.
-- Um processo pode possuir várias movimentações.
-- Uma movimentação pode possuir explicações jurídicas.
+A variável MONGODB_URI deverá especificar o banco
+jusalcance na string de conexão.
 
-## 4. Segurança dos dados
+Formato ilustrativo:
 
-- Senhas deverão ser armazenadas como hash.
-- Dados pessoais deverão possuir acesso controlado.
-- Processos deverão ser acessados apenas por usuários
-  devidamente autorizados.
-- O ambiente de desenvolvimento utilizará dados fictícios.
+    mongodb://USUARIO:SENHA@SERVIDORES/jusalcance?PARAMETROS
 
-## 5. Status
+Os parâmetros de conexão fornecidos pelo Atlas
+deverão ser preservados.
 
-Modelagem preliminar.
+### Problemas de DNS
 
-Os campos, tipos, índices, validações e relacionamentos
-serão definidos antes da implementação dos schemas.
+Durante a configuração no ambiente do SENAI,
+foram identificados problemas de resolução DNS SRV.
+
+A utilização da Legacy URI String do MongoDB Atlas
+permitiu estabelecer a conexão com o banco.
+
+### Segurança
+
+- Não compartilhar a URI com credenciais publicamente.
+- Não versionar o arquivo .env.
+- Não armazenar dados pessoais reais durante os testes.
+- Utilizar apenas credenciais e acessos autorizados.
