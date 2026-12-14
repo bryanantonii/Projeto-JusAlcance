@@ -1,0 +1,61 @@
+
+# Regras de Negócio
+
+## 1. Objetivo
+
+Definir as regras de funcionamento do JusAlcance.
+
+Todas as regras abaixo são propostas iniciais e deverão
+ser validadas com a equipe.
+
+## 2. Usuários
+
+- RN01: Cada usuário deverá possuir um e-mail único.
+- RN02: As senhas deverão ser armazenadas como hash.
+- RN03: O usuário deverá possuir um perfil de acesso.
+- RN04: O usuário poderá consultar seus próprios dados.
+
+## 3. Advogados
+
+- RN05: O perfil profissional deverá estar vinculado
+  a um usuário.
+- RN06: O advogado deverá informar seus dados profissionais.
+- RN07: A verificação dos dados profissionais deverá
+  possuir um procedimento definido pela equipe.
+
+## 4. Processos
+
+- RN08: Cada processo deverá possuir um identificador.
+- RN09: O acesso ao processo deverá ser autorizado.
+- RN10: Um cliente não poderá consultar processos
+  privados de outros clientes sem autorização.
+
+## 5. Movimentações
+
+- RN11: Cada movimentação deverá estar vinculada
+  a um processo.
+- RN12: As movimentações deverão possuir uma data.
+- RN13: O histórico deverá ser apresentado de forma
+  cronológica.
+
+## 6. Tradutor jurídico
+
+- RN14: As informações deverão ser apresentadas
+  em linguagem acessível.
+- RN15: A simplificação deverá preservar o sentido
+  da informação original.
+- RN16: As explicações não substituem a orientação
+  de um profissional jurídico.
+
+## 7. Segurança e privacidade
+
+- RN17: Credenciais não deverão ser expostas.
+- RN18: Rotas protegidas deverão exigir autenticação.
+- RN19: O backend deverá verificar as permissões
+  de acesso aos recursos.
+- RN20: O ambiente de desenvolvimento deverá utilizar
+  dados fictícios.
+
+## 8. Status
+
+Regras preliminares aguardando validação e implementação.
