@@ -1,3 +1,4 @@
+
 {
   "name": "jusalcance-backend",
   "version": "0.0.1",
@@ -20,7 +21,10 @@
     "test:cov": "npm test -- --coverage",
     "test:debug": "node --inspect-brk --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand --testPathIgnorePatterns=e2e-spec",
     "test:e2e": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --testMatch \"**/*.e2e-spec.ts\" --runInBand",
-    "test:database": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand test/database.spec.ts test/database.e2e-spec.ts"
+    "test:database": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand test/database.spec.ts test/database.e2e-spec.ts",
+    "test:usuarios": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand src/usuarios",
+    "test:usuarios:e2e": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand test/usuarios.e2e-spec.ts",
+    "test:validacao": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand src/usuarios test/database.spec.ts test/database.e2e-spec.ts test/usuarios.e2e-spec.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

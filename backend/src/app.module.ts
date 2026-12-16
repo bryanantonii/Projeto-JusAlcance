@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { SchemasModule } from './schemas/schema.modules.js';
+import { UsuariosModule } from './usuarios/usuarios.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,8 @@ import { SchemasModule } from './schemas/schema.modules.js';
         uri: configService.getOrThrow<string>('MONGODB_URI'),
       }),
     }),
+
+    UsuariosModule,
   ],
 
   controllers: [AppController],

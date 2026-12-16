@@ -254,3 +254,68 @@ Taxa de aprovação: 100%.
 - Testes HTTP com Supertest.
 - Testes das regras de negócio.
 - Testes de integração com o frontend.
+
+## Testes do módulo de usuários
+
+O módulo de usuários utiliza Jest e Supertest
+para validar o cadastro, as regras de negócio,
+a segurança das senhas e a persistência dos dados.
+
+### Arquivos de testes
+
+| Arquivo | Categoria | Testes |
+| --- | --- | --- |
+| criar-usuario.dto.spec.ts | Unitário | 10 |
+| usuarios.service.spec.ts | Unitário | 12 |
+| usuarios.controller.spec.ts | Unitário | 7 |
+| usuarios.e2e-spec.ts | Integração HTTP | 9 |
+| Total | | 38 |
+
+### Cenários validados
+
+- Cadastro de usuários válidos.
+- Validação dos campos obrigatórios.
+- Validação de e-mails e senhas.
+- Normalização de nome e e-mail.
+- Proteção da senha com bcrypt.
+- Prevenção de cadastros duplicados.
+- Tratamento do erro 11000 do MongoDB.
+- Atribuição automática do perfil cliente.
+- Atribuição automática do status ativo.
+- Rejeição de campos não autorizados.
+- Proteção de informações sensíveis.
+- Persistência no MongoDB.
+- Respostas HTTP 201, 400 e 409.
+- Propagação de exceções.
+
+### Isolamento dos testes
+
+Os testes unitários utilizam mocks para simular
+as dependências.
+
+Os testes HTTP utilizam Supertest, NestJS,
+Mongoose, bcrypt e MongoDB Atlas.
+
+O banco de integração é temporário e possui
+um identificador exclusivo por execução.
+
+### Comandos
+
+npm run test:usuarios
+npm run test:usuarios:e2e
+npm run test:validacao
+
+### Resultados acumulados
+
+| Categoria | Aprovados |
+| --- | --- |
+| Testes unitários dos schemas | 24/24 |
+| Integração do banco de dados | 9/9 |
+| Testes unitários de usuários | 29/29 |
+| Integração HTTP de usuários | 9/9 |
+| Total automatizado | 71/71 |
+
+Testes manuais de cadastro: 9/9 aprovados.
+
+Os resultados representam os cenários testados
+e não garantem a ausência de todas as falhas.
