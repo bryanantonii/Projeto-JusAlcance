@@ -59,3 +59,60 @@ As rotas de negócio ainda estão em planejamento.
 
 Os contratos completos de entrada, saída, validação
 e permissões serão definidos com a equipe.
+
+## Cadastro de usuários
+
+### POST /usuarios
+
+Responsável pelo cadastro de novas contas de clientes.
+
+Autenticação: não exigida.
+
+### Corpo da requisição
+
+| Campo | Tipo | Obrigatório |
+| --- | --- | --- |
+| nome | string | Sim |
+| email | string | Sim |
+| senha | string | Sim |
+
+### Exemplo de requisição
+
+```json
+{
+  "nome": "Cliente Teste",
+  "email": "cliente@example.com",
+  "senha": "SenhaFicticia123"
+}
+```
+
+### Exemplo de resposta
+
+HTTP 201 Created
+
+```json
+{
+  "id": "identificador-do-usuario",
+  "nome": "Cliente Teste",
+  "email": "cliente@example.com",
+  "perfil": "cliente",
+  "ativo": true
+}
+```
+
+### Status HTTP
+
+| Código | Descrição |
+| --- | --- |
+| 201 | Usuário cadastrado com sucesso |
+| 400 | Dados inválidos ou campos não permitidos |
+| 409 | E-mail já cadastrado |
+| 500 | Erro interno inesperado |
+
+### Segurança
+
+A senha original não é armazenada.
+O campo senhaHash não é retornado pela API.
+O perfil cliente é definido automaticamente.
+O cadastro público não permite atribuir privilégios
+administrativos.

@@ -59,3 +59,29 @@ ser validadas com a equipe.
 ## 8. Status
 
 Regras preliminares aguardando validação e implementação.
+
+## Regras de negócio — Cadastro de usuários
+
+- O nome deve possuir entre 3 e 100 caracteres.
+- O e-mail deve possuir formato válido.
+- O e-mail deve possuir no máximo 254 caracteres.
+- O e-mail deve ser único.
+- O e-mail deve ser convertido para letras minúsculas.
+- Espaços nas extremidades do nome devem ser removidos.
+- A senha deve possuir pelo menos 8 caracteres.
+- A senha não pode ultrapassar 72 bytes.
+- A senha deve ser protegida utilizando bcrypt.
+- O fator de custo do bcrypt é 12.
+- Novos usuários recebem o perfil cliente.
+- Novos usuários são cadastrados como ativos.
+- O cadastro público não permite definir o perfil.
+- O cadastro público não permite definir o status da conta.
+- O envio direto de senhaHash deve ser rejeitado.
+- A senha e seu hash não devem aparecer nas respostas.
+- Cadastros duplicados devem retornar HTTP 409.
+- Dados inválidos devem retornar HTTP 400.
+
+### Status
+
+Implementado e validado por testes manuais,
+unitários e de integração HTTP.
