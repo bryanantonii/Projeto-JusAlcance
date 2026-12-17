@@ -4,6 +4,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 
+import { isValidObjectId } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 
@@ -21,7 +22,7 @@ export class UsuariosService {
   constructor(
     @InjectModel(Usuario.name)
     private readonly usuarioModel: Model<Usuario>,
-  ) {}
+  ) { }
 
   async criar(dto: CriarUsuarioDto) {
     const nome = dto.nome.trim();
@@ -82,4 +83,24 @@ export class UsuariosService {
       throw erro;
     }
   }
+  async buscarPorEmailParaAutenticacao(email: string) {
+    return this.usuarioModel
+      .findOne({
+        email: email.trim().toLowerCase(),
+      })
+      .select('+senhaHash')
+      .exec();
+  }
+
+  async buscarPorId(id: string) {
+    if (!isValidObjectId(id)) {
+      return null;
+    }
+
+    return this.usuarioModel
+      .findById(id)
+      .select('nome email perfil ativo')
+      .exec();
+  }
+
 }
