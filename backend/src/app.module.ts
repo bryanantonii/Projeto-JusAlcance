@@ -6,6 +6,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { SchemasModule } from './schemas/schema.modules.js';
 import { UsuariosModule } from './usuarios/usuarios.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -24,6 +25,8 @@ import { UsuariosModule } from './usuarios/usuarios.module.js';
     }),
 
     UsuariosModule,
+
+    AuthModule,
   ],
 
   controllers: [AppController],
