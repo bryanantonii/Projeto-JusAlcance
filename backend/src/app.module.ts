@@ -7,6 +7,7 @@ import { AppService } from './app.service.js';
 import { SchemasModule } from './schemas/schema.modules.js';
 import { UsuariosModule } from './usuarios/usuarios.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { AdvogadosModule } from './advogados/advogados.module.js';
 
 @Module({
   imports: [
@@ -27,6 +28,8 @@ import { AuthModule } from './auth/auth.module.js';
     UsuariosModule,
 
     AuthModule,
+
+    AdvogadosModule,
   ],
 
   controllers: [AppController],

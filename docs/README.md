@@ -29,6 +29,7 @@ colaboração entre os integrantes da equipe.
 - [Contratos da API](./contratos-api.md)
 - [Regras de negócio](./regras-de-negocio.md)
 - [Guia de testes](./guia-testes.md)
+- [Módulo de Advogados](advogados.md)
 
 ## Tecnologias
 

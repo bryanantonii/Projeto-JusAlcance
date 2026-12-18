@@ -116,3 +116,34 @@ O campo senhaHash não é retornado pela API.
 O perfil cliente é definido automaticamente.
 O cadastro público não permite atribuir privilégios
 administrativos.
+
+
+## Módulo de Advogados
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | /advogados | Solicitar cadastro profissional |
+| GET | /advogados | Listar advogados verificados |
+| GET | /advogados/pendentes | Listar cadastros pendentes |
+| GET | /advogados/me | Consultar próprio perfil |
+| GET | /advogados/:id | Consultar advogado verificado |
+| PATCH | /advogados/me | Atualizar perfil profissional |
+| PATCH | /advogados/:id/verificar | Aprovar cadastro profissional |
+
+### Filtros disponíveis
+
+- uf: unidade federativa.
+- especialidade: especialidade jurídica.
+
+Exemplo:
+
+    GET /advogados?uf=RS&especialidade=Direito%20Civil
+
+A listagem pública retorna até 100 registros.
+
+### Autenticação
+
+Rotas protegidas exigem um token JWT válido.
+
+A listagem de cadastros pendentes e a aprovação
+profissional são restritas aos administradores.

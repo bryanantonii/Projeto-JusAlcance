@@ -1,4 +1,3 @@
-
 {
   "name": "jusalcance-backend",
   "version": "0.0.1",
@@ -26,7 +25,9 @@
     "test:usuarios:e2e": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand test/usuarios.e2e-spec.ts",
     "test:auth": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand src/auth",
     "test:auth:e2e": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand test/auth.e2e-spec.ts",
-    "test:validacao": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand src/usuarios src/auth test/database.spec.ts test/database.e2e-spec.ts test/usuarios.e2e-spec.ts test/auth.e2e-spec.ts"
+    "test:validacao": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand src/usuarios src/auth src/advogados test/database.spec.ts test/database.e2e-spec.ts test/usuarios.e2e-spec.ts test/auth.e2e-spec.ts test/advogados.e2e-spec.ts",
+    "test:advogados": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand src/advogados",
+    "test:advogados:e2e": "node --env-file=.env.test --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand test/advogados.e2e-spec.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

@@ -319,3 +319,40 @@ Testes manuais de cadastro: 9/9 aprovados.
 
 Os resultados representam os cenários testados
 e não garantem a ausência de todas as falhas.
+
+## Testes do módulo de Advogados
+
+O módulo possui 92 testes automatizados distribuídos entre:
+
+- 29 testes de DTOs.
+- 25 testes do Service.
+- 14 testes do Controller.
+- 24 testes de integração E2E.
+
+Também foram realizados 26 cenários de validação manual
+utilizando o Swagger.
+
+### Comandos
+
+    npm run test:advogados
+    npm run test:advogados:e2e
+    npm run test:validacao
+
+### Isolamento dos testes E2E
+
+Os testes utilizam um banco temporário com nome iniciado
+por jusalcance_test_.
+
+O banco temporário é removido após a execução da suíte.
+
+### Validação geral — 18/12/2026
+
+- Suítes aprovadas: 16.
+- Testes automatizados aprovados: 237.
+- Testes reprovados: 0.
+- Tempo de execução: 61,078 segundos.
+- Build: aprovado.
+
+O teste de rollback gera intencionalmente uma falha
+durante a aprovação para verificar se a transação
+reverte as alterações realizadas.
