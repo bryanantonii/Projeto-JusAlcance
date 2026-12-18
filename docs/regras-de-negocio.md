@@ -85,3 +85,29 @@ Regras preliminares aguardando validação e implementação.
 
 Implementado e validado por testes manuais,
 unitários e de integração HTTP.
+
+## Regras de negócio — Advogados
+
+- Cada usuário pode possuir apenas um perfil profissional.
+- A combinação de OAB e UF deve ser única.
+- O usuário deve informar pelo menos uma especialidade.
+- O cadastro profissional começa como não verificado.
+- Apenas administradores podem verificar profissionais.
+- Usuários comuns não podem alterar seu status de verificação.
+- A aprovação altera o perfil de cliente para advogado.
+- A aprovação utiliza uma transação MongoDB.
+- Perfis pendentes e usuários inativos não aparecem
+  nas consultas públicas.
+- Cada usuário pode consultar e atualizar seu próprio perfil.
+- Campos de identificação profissional não podem ser
+  alterados pela rota de atualização do próprio perfil.
+- Dados inválidos retornam HTTP 400.
+- Falta de autenticação retorna HTTP 401.
+- Falta de permissão retorna HTTP 403.
+- Recursos inexistentes retornam HTTP 404.
+- Cadastros duplicados retornam HTTP 409.
+
+### Status
+
+Implementado e validado por testes manuais, unitários
+e de integração.
